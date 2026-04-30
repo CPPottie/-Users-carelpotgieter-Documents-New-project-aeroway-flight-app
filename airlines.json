@@ -1,0 +1,34 @@
+[
+  {
+    "id": "british-airways",
+    "name": "British Airways",
+    "logo": "B",
+    "carrierCode": "BA",
+    "base": 930,
+    "specialsUrl": "https://www.britishairways.com/en-us/offers/flight-deals"
+  },
+  {
+    "id": "qatar-airways",
+    "name": "Qatar Airways",
+    "logo": "Q",
+    "carrierCode": "QR",
+    "base": 860,
+    "specialsUrl": "https://www.qatarairways.com/en/offers.html"
+  },
+  {
+    "id": "emirates",
+    "name": "Emirates",
+    "logo": "E",
+    "carrierCode": "EK",
+    "base": 890,
+    "specialsUrl": "https://www.emirates.com/za/english/special-offers/"
+  },
+  {
+    "id": "klm",
+    "name": "KLM",
+    "logo": "K",
+    "carrierCode": "KL",
+    "base": 820,
+    "specialsUrl": "https://www.klm.com/deals"
+  }
+]

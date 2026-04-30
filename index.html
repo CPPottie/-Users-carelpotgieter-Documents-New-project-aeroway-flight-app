@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AeroWay Flight Booking</title>
+    <meta name="theme-color" content="#0a7c86">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="AeroWay">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.svg">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero" aria-label="Flight search">
+        <img class="hero-image" src="assets/terminal-hero.png" alt="Airport terminal view with an aircraft at sunrise">
+        <div class="hero-shade"></div>
+
+        <nav class="topbar" aria-label="Primary">
+          <a class="brand" href="#" aria-label="AeroWay home">
+            <span class="brand-mark">A</span>
+            <span>AeroWay</span>
+          </a>
+          <div class="nav-actions">
+            <button class="install-button" type="button" id="installAppButton" hidden>Install app</button>
+            <button class="icon-button" type="button" aria-label="View saved trips" title="Saved trips">
+              <span aria-hidden="true">☆</span>
+            </button>
+            <button class="icon-button" type="button" aria-label="Open account" title="Account">
+              <span aria-hidden="true">◎</span>
+            </button>
+          </div>
+        </nav>
+
+        <div class="hero-content">
+          <p class="eyebrow">Book smarter flights</p>
+          <h1>Find your next route</h1>
+        </div>
+
+        <form class="search-panel" id="flightForm">
+          <div class="trip-toggle" role="radiogroup" aria-label="Trip type">
+            <label>
+              <input type="radio" name="tripType" value="Round trip" checked>
+              <span>Round trip</span>
+            </label>
+            <label>
+              <input type="radio" name="tripType" value="One way">
+              <span>One way</span>
+            </label>
+            <label>
+              <input type="radio" name="tripType" value="Multi-city">
+              <span>Multi-city</span>
+            </label>
+          </div>
+
+          <div class="field-grid">
+            <label class="field">
+              <span>From</span>
+              <input id="fromCity" name="fromCity" value="Cape Town" autocomplete="address-level2">
+            </label>
+            <button class="swap-button" type="button" id="swapRoute" aria-label="Swap origin and destination" title="Swap route">
+              <span aria-hidden="true">↔</span>
+            </button>
+            <label class="field">
+              <span>To</span>
+              <input id="toCity" name="toCity" value="London" autocomplete="address-level2">
+            </label>
+            <label class="field">
+              <span>Depart</span>
+              <input id="departDate" name="departDate" type="date" required>
+              <small class="day-hint" id="departDay">Day</small>
+            </label>
+            <label class="field return-field">
+              <span>Return</span>
+              <input id="returnDate" name="returnDate" type="date" required>
+              <small class="day-hint" id="returnDay">Day</small>
+            </label>
+            <label class="field">
+              <span>Passengers</span>
+              <select id="passengers" name="passengers">
+                <option value="1">1 passenger</option>
+                <option value="2" selected>2 passengers</option>
+                <option value="3">3 passengers</option>
+                <option value="4">4 passengers</option>
+                <option value="5">5 passengers</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Cabin</span>
+              <select id="cabin" name="cabin">
+                <option>Economy</option>
+                <option selected>Premium Economy</option>
+                <option>Business</option>
+                <option>First</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Currency</span>
+              <select id="currency" name="currency">
+                <option value="GBP">GBP</option>
+                <option value="USD" selected>USD</option>
+                <option value="ZAR">ZAR</option>
+              </select>
+            </label>
+            <button class="search-button" type="submit">Check prices</button>
+          </div>
+        </form>
+      </section>
+
+      <aside class="ios-install-tip" id="iosInstallTip" hidden>
+        <strong>Install on iPhone</strong>
+        <span>Open this link in Safari, tap Share, then Add to Home Screen.</span>
+        <button type="button" id="dismissIosTip" aria-label="Dismiss iPhone install tip">×</button>
+      </aside>
+
+      <section class="content-band" aria-label="Available flights">
+        <div class="content-header">
+          <div>
+            <p class="eyebrow dark">Live price comparison</p>
+            <h2 id="resultsTitle">Cape Town to London</h2>
+          </div>
+          <label class="sort-control">
+            <span>Sort</span>
+            <select id="sortFlights">
+              <option value="recommended">Recommended</option>
+              <option value="price">Lowest price</option>
+              <option value="duration">Shortest trip</option>
+            </select>
+          </label>
+        </div>
+
+        <section class="comparison-panel" aria-label="Airlines in price comparison">
+          <div>
+            <p class="eyebrow dark">Compared airlines</p>
+            <div class="airline-chip-list" id="comparedAirlines"></div>
+          </div>
+          <form class="airline-form inline" id="airlineForm">
+            <label class="field">
+              <span>Add airline</span>
+              <input id="airlineName" name="airlineName" placeholder="Airline name" autocomplete="organization">
+            </label>
+            <label class="field">
+              <span>Code</span>
+              <input id="airlineCode" name="airlineCode" placeholder="FA">
+            </label>
+            <label class="field">
+              <span>Specials page URL</span>
+              <input id="airlineUrl" name="airlineUrl" type="url" placeholder="https://airline.com/offers">
+            </label>
+            <button class="subscribe-button secondary" type="submit">Add airline</button>
+            <div class="form-message" id="airlineMessage" aria-live="polite"></div>
+          </form>
+        </section>
+
+        <div class="main-grid">
+          <div class="results-list" id="resultsList" aria-live="polite"></div>
+
+          <aside class="summary-panel" aria-label="Price details and specials">
+            <p class="eyebrow dark">Selected fare</p>
+            <h2 id="summaryRoute">Choose a fare</h2>
+            <div id="summaryDetails" class="summary-details">
+              Pick one of the available fares to compare the full estimated total.
+            </div>
+            <dl class="fare-breakdown">
+              <div>
+                <dt>Base fare</dt>
+                <dd id="baseFare">USD 0</dd>
+              </div>
+              <div>
+                <dt>Taxes and fees</dt>
+                <dd id="taxes">USD 0</dd>
+              </div>
+              <div class="total-row">
+                <dt>Total</dt>
+                <dd id="totalFare">USD 0</dd>
+              </div>
+              <div>
+                <dt>Source</dt>
+                <dd id="priceSource">Loading</dd>
+              </div>
+            </dl>
+            <div class="alternate-panel">
+              <button class="alternate-button" type="button" id="alternateDatesButton">Check same-week savings</button>
+              <div class="alternate-result" id="alternateDatesResult" aria-live="polite">
+                Compare nearby dates after selecting a fare.
+              </div>
+            </div>
+            <div class="specials-panel">
+              <div class="specials-heading">
+                <div>
+                  <p class="eyebrow dark">Airline specials</p>
+                  <h3>Daily watchlist</h3>
+                </div>
+                <button class="icon-button dark" type="button" id="refreshSpecials" aria-label="Refresh selected airline specials" title="Refresh specials">
+                  <span aria-hidden="true">↻</span>
+                </button>
+              </div>
+              <form class="email-form" id="emailForm">
+                <label class="field">
+                  <span>Email daily specials to</span>
+                  <input id="emailAddress" name="emailAddress" type="email" placeholder="name@example.com" autocomplete="email" required>
+                </label>
+                <fieldset class="airline-choices">
+                  <legend>Send specials from</legend>
+                  <div id="airlineChoices" class="choice-list"></div>
+                </fieldset>
+                <button class="subscribe-button" type="submit">Save email</button>
+                <div class="form-message" id="emailMessage" aria-live="polite"></div>
+              </form>
+              <div id="specialsList" class="specials-list"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

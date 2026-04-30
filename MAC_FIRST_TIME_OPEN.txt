@@ -1,0 +1,33 @@
+If Mac says "start-aeroway-mac.command is damaged and can't be opened"
+
+This is macOS blocking a downloaded unsigned launcher. The app is not damaged.
+
+Option 1: Remove the download block
+
+1. Open the unzipped AeroWay folder.
+2. Open Terminal.
+3. Type:
+
+   xattr -dr com.apple.quarantine 
+
+4. Drag the AeroWay folder into the Terminal window.
+5. Press Enter.
+6. Double-click start-aeroway-mac.command again.
+
+Option 2: Use Terminal directly
+
+1. Open Terminal.
+2. Type:
+
+   cd 
+
+3. Drag the AeroWay folder into Terminal and press Enter.
+4. Type:
+
+   HOST=0.0.0.0 PORT=5174 node server.js
+
+5. Open:
+
+   http://127.0.0.1:5174
+
+For a no-warning Mac experience, the app needs to be signed and notarized with an Apple Developer account, or hosted at an HTTPS web link instead of being sent as a downloaded script.

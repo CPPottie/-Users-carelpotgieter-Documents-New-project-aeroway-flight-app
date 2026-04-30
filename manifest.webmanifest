@@ -1,0 +1,18 @@
+{
+  "name": "AeroWay Flight Price App",
+  "short_name": "AeroWay",
+  "description": "Compare flight prices, check same-week savings, and receive airline specials.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f7f9",
+  "theme_color": "#0a7c86",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

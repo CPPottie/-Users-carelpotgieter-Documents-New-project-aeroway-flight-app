@@ -1,0 +1,16 @@
+{
+  "name": "aeroway-flight-booking",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "start:network": "HOST=0.0.0.0 node server.js",
+    "start:https": "HOST=0.0.0.0 PORT=8443 node server.js",
+    "docker:build": "docker build -t aeroway-flight-app .",
+    "docker:run": "docker run --rm -p 5174:5174 aeroway-flight-app"
+  },
+  "notes": {
+    "livePrices": "Set AMADEUS_CLIENT_ID and AMADEUS_CLIENT_SECRET before npm start to use Amadeus Flight Offers Search. Without keys, the app shows demo comparison data.",
+    "britishAirways": "British Airways specials are read from the official BA offers page. Amadeus Self-Service docs note British Airways fares are unavailable through their Flight Offers Search API."
+  }
+}
